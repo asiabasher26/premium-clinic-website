@@ -1,148 +1,346 @@
-<link rel="stylesheet" 
-    href="style.css">
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عيادة النور | رعاية طبية متكاملة</title>
-<meta name="description" content="عيادة طبية متخصصة تقدم خدمات صحية متكاملة وحجز مواعيد سهل وسريع.">
-<link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز النور التخصصي | رعاية طبية متكاملة</title>
+    <!-- خط Cairo من جوجل -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://tailwindcss.com"></script>
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0284C7',
+                        secondary: '#0D9488',
+                        dark: '#0F172A',
+                        lightBg: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; font-family: 'Cairo', sans-serif; }
+    </style>
 </head>
-<body>
+<body class="bg-white text-slate-700 font-cairo antialiased">
 
-<header class="navbar">
-    <div class="container nav-content">
-        <a href="#" class="logo"><span>✚</span> عيادة <b>النور</b></a>
-        <nav>
-            <a href="#home">الرئيسية</a>
-            <a href="#about">عن العيادة</a>
-            <a href="#services">خدماتنا</a>
-            <a href="#doctors">الأطباء</a>
-        </nav>
-        <a href="#booking" class="nav-btn">احجز موعدك ↗</a>
-    </div>
-</header>
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xl font-extrabold text-dark">مركز النور <span class="text-primary">التخصصي</span></span>
+                </a>
 
-<section class="hero" id="home">
-    <div class="container hero-grid">
-        <div class="hero-text">
-            <span class="tag">✦ رعاية طبية تليق بك</span>
-            <h1>صحتك أولويتنا،<br><span>وراحتك رسالتنا.</span></h1>
-            <p>اكتشف تجربة طبية مختلفة تجمع بين الخبرة والاهتمام والتقنيات الحديثة، لنمنحك الرعاية التي تستحقها أنت وأسرتك.</p>
-            <div class="hero-buttons">
-                <a href="#booking" class="btn-primary">احجز استشارتك الآن ↗</a>
-                <a href="#services" class="btn-outline">اكتشف خدماتنا</a>
-            </div>
-            <div class="hero-note">
-                <span>✓</span> رعاية متخصصة
-                <span>✓</span> حجز سهل
-                <span>✓</span> اهتمام مستمر
-            </div>
-        </div>
-        <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=85" alt="طبيب يقدم الرعاية الصحية">
-            <div class="floating-card">
-                <span class="float-icon">✚</span>
-                <div><strong>رعايتك في أيدٍ أمينة</strong><small>نضع صحتك في المقدمة</small></div>
+                <!-- روابط التنقل -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-slate-600">
+                    <a href="#home" class="hover:text-primary transition">الرئيسية</a>
+                    <a href="#services" class="hover:text-primary transition">خدماتنا</a>
+                    <a href="#doctors" class="hover:text-primary transition">الأطباء</a>
+                    <a href="#booking" class="hover:text-primary transition">تواصل معنا</a>
+                </nav>
+
+                <!-- زر الحجز -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="bg-secondary hover:bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm transition duration-200 text-sm sm:text-base">
+                        احجز موعدك
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </header>
 
-<section class="stats">
-    <div class="container stats-grid">
-        <div><h3>رعاية</h3><p>اهتمام بكل مريض</p></div>
-        <div><h3>خبرة</h3><p>فريق طبي متخصص</p></div>
-        <div><h3>سهولة</h3><p>حجز مواعيد مرن</p></div>
-        <div><h3>ثقة</h3><p>صحتك أولويتنا</p></div>
-    </div>
-</section>
+    <!-- القسم الافتتاحي (Hero) -->
+    <section id="home" class="relative bg-gradient-to-b from-sky-50/70 to-white pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- النصوص -->
+                <div class="space-y-6 text-center lg:text-right">
+                    <span class="inline-flex items-center gap-2 bg-primary/10 text-primary font-bold px-4 py-1.5 rounded-full text-sm">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        رعاية طبية معتمدة بأحدث التقنيات
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-dark leading-tight">
+                        صحتك أولويتنا، <br>
+                        <span class="text-primary">وراحتك رسالتنا</span> كل يوم
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        نجمع بين نخبة من أفضل الأطباء الاستشاريين وأحدث الأجهزة الطبية لنقدم لك ولعائلتك تجربة علاجية متكاملة وآمنة في مكان واحد.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                        <a href="#booking" class="bg-secondary hover:bg-teal-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition text-center">
+                            احجز استشارتك الآن
+                        </a>
+                        <a href="#services" class="bg-white hover:bg-slate-50 text-dark border border-slate-200 font-bold px-8 py-3.5 rounded-xl transition text-center">
+                            استكشف التخصصات
+                        </a>
+                    </div>
+                </div>
 
-<section class="section" id="about">
-    <div class="container about-grid">
-        <div class="about-image">
-            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="رعاية طبية حديثة">
+                <!-- الصورة -->
+                <div class="relative mx-auto w-full max-w-md lg:max-w-full">
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3]">
+                        <img src="https://unsplash.com" alt="طبيب متخصص" class="w-full h-full object-cover">
+                    </div>
+                    <!-- بطاقة عائمة -->
+                    <div class="absolute -bottom-5 right-4 sm:right-8 bg-white p-4 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-3">
+                        <div class="w-12 h-12 bg-teal-50 text-secondary rounded-xl flex items-center justify-center">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-semibold">طوارئ واستشارات</p>
+                            <p class="text-sm font-extrabold text-dark">متاحون 24/7 لخدمتك</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="about-text">
-            <span class="tag">من نحن</span>
-            <h2>لأن صحتك تستحق<br><span>اهتمامًا استثنائيًا</span></h2>
-            <p>في عيادة النور نؤمن أن الرعاية الصحية تبدأ بالاهتمام الحقيقي بالإنسان. نسعى لتقديم تجربة طبية مريحة تجمع بين الاحترافية والاهتمام الشخصي.</p>
-            <ul>
-                <li>✓ بيئة طبية مريحة وآمنة</li>
-                <li>✓ اهتمام باحتياجات كل مريض</li>
-                <li>✓ سهولة التواصل وحجز المواعيد</li>
-            </ul>
-            <a href="#booking" class="btn-primary">تواصل معنا ↗</a>
-        </div>
-    </div>
-</section>
+    </section>
 
-<section class="section services" id="services">
-    <div class="container">
-        <div class="section-title">
-            <span class="tag">خدماتنا الطبية</span>
-            <h2>رعاية شاملة <span>لكل احتياجاتك</span></h2>
-            <p>خدمات طبية متنوعة مصممة لتمنحك تجربة رعاية أفضل.</p>
+    <!-- شريط الإحصائيات -->
+    <section class="py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <p class="text-3xl font-extrabold text-primary">+15</p>
+                    <p class="text-sm font-semibold text-slate-500 mt-1">سنة من الخبرة</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-extrabold text-secondary">+12,000</p>
+                    <p class="text-sm font-semibold text-slate-500 mt-1">مريض سعيد</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-extrabold text-primary">+25</p>
+                    <p class="text-sm font-semibold text-slate-500 mt-1">طبيب استشاري</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-extrabold text-secondary">99%</p>
+                    <p class="text-sm font-semibold text-slate-500 mt-1">نسبة رضا المرضى</p>
+                </div>
+            </div>
         </div>
-        <div class="service-grid">
-            <div class="service-card"><div class="service-icon">♡</div><h3>طب الأسرة</h3><p>رعاية ومتابعة صحية لك ولأفراد أسرتك.</p><a href="#booking">احجز الآن ↗</a></div>
-            <div class="service-card"><div class="service-icon">✚</div><h3>الطب الباطني</h3><p>تقييم الحالات الصحية ومتابعة الأمراض الباطنية.</p><a href="#booking">احجز الآن ↗</a></div>
-            <div class="service-card"><div class="service-icon">☼</div><h3>طب الأطفال</h3><p>رعاية صحية متخصصة للأطفال ومتابعة نموهم.</p><a href="#booking">احجز الآن ↗</a></div>
-            <div class="service-card"><div class="service-icon">✿</div><h3>الأمراض الجلدية</h3><p>تقييم مشكلات البشرة والشعر وتقديم الرعاية المناسبة.</p><a href="#booking">احجز الآن ↗</a></div>
-        </div>
-    </div>
-</section>
+    </section>
 
-<section class="section doctors" id="doctors">
-    <div class="container">
-        <div class="section-title">
-            <span class="tag">فريقنا الطبي</span>
-            <h2>خبرة واهتمام <span>من أجلك</span></h2>
-            <p>تعرف على فريقنا الطبي المتخصص.</p>
-        </div>
-        <div class="doctor-grid">
-            <div class="doctor-card"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=85" alt="طبيب"><h3>د. أحمد محمد</h3><p>طبيب متخصص</p></div>
-            <div class="doctor-card"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=85" alt="طبيبة"><h3>د. سارة علي</h3><p>طبيبة متخصصة</p></div>
-            <div class="doctor-card"><img src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&w=600&q=85" alt="طبيب"><h3>د. عمر خالد</h3><p>طبيب متخصص</p></div>
-        </div>
-    </div>
-</section>
+    <!-- قسم الخدمات -->
+    <section id="services" class="py-20 bg-lightBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-primary font-bold text-sm">تخصصاتنا الطبية</span>
+                <h2 class="text-3xl font-extrabold text-dark mt-2">رعاية شاملة لكل احتياجاتك الصحية</h2>
+                <p class="text-slate-600 mt-3">نقدم مجموعة متكاملة من العيادات التخصصية المجهزة بأحدث التقنيات التشخيصية والعلاجية.</p>
+            </div>
 
-<section class="section booking" id="booking">
-    <div class="container booking-grid">
-        <div>
-            <span class="tag">حجز موعد</span>
-            <h2>خطوتك الأولى<br><span>نحو رعاية أفضل</span></h2>
-            <p>املأ بياناتك وسنتواصل معك لتأكيد الموعد.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- خدمة 1 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-sky-50 text-primary rounded-xl flex items-center justify-center mb-5">
+                        <i data-lucide="smile" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">طب وتجميل الأسنان</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">زراعة الأسنان، التقويم الشفاف، وتبييض الأسنان بالليزر بأحدث الأجهزة بدون ألم.</p>
+                </div>
+
+                <!-- خدمة 2 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-teal-50 text-secondary rounded-xl flex items-center justify-center mb-5">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">الجلدية والليزر</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">علاج مشاكل البشرة والشعر وجلسات الليزر التجميلي بإشراف نخبة من الأطباء.</p>
+                </div>
+
+                <!-- خدمة 3 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-sky-50 text-primary rounded-xl flex items-center justify-center mb-5">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">الباطنة والقلب</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">فحوصات دورية شاملة، تخطيط القلب، ومتابعة ضغط الدم والسكري بدقة عالية.</p>
+                </div>
+
+                <!-- خدمة 4 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-teal-50 text-secondary rounded-xl flex items-center justify-center mb-5">
+                        <i data-lucide="baby" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">طب الأطفال وحديثي الولادة</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">متابعة نمو الطفل، التطعيمات الدورية، وعلاج أمراض الجهاز التنفسي والحساسية.</p>
+                </div>
+
+                <!-- خدمة 5 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-sky-50 text-primary rounded-xl flex items-center justify-center mb-5">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">العظام والعلاج الطبيعي</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">علاج آلام المفاصل والعمود الفقري وإصابات الملاعب مع برامج تأهيل متكاملة.</p>
+                </div>
+
+                <!-- خدمة 6 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-teal-50 text-secondary rounded-xl flex items-center justify-center mb-5">
+                        <i data-lucide="microscope" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">المختبر والأشعة التشخيصية</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">تحاليل طبية دقيقة ونتائج فورية مع أحدث أجهزة السونار والأشعة الرقمية.</p>
+                </div>
+            </div>
         </div>
-        <form id="bookingForm">
-            <input type="text" id="patientName" placeholder="الاسم بالكامل" required>
-            <input type="tel" id="patientPhone" placeholder="رقم الهاتف" required>
-            <select id="specialty" required>
-                <option value="">اختر التخصص</option>
-                <option>طب الأسرة</option>
-                <option>الطب الباطني</option>
-                <option>طب الأطفال</option>
-                <option>الأمراض الجلدية</option>
-            </select>
-            <input type="date" id="bookingDate" required>
-            <button type="submit" class="btn-primary">إرسال طلب الحجز ↗</button>
-            <p id="bookingMessage"></p>
-        </form>
-    </div>
-</section>
+    </section>
 
-<footer>
-    <div class="container footer-content">
-        <a href="#" class="logo">✚ عيادة <b>النور</b></a>
-        <p>رعايتك الصحية تبدأ من هنا.</p>
-        <div><a href="#home">الرئيسية</a> <a href="#services">خدماتنا</a> <a href="#booking">حجز موعد</a></div>
-        <small>© 2026 عيادة النور الطبية | مشروع تجريبي</small>
-    </div>
-</footer>
+    <!-- قسم فريق الأطباء -->
+    <section id="doctors" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-secondary font-bold text-sm">نخبة الاستشاريين</span>
+                <h2 class="text-3xl font-extrabold text-dark mt-2">فريق طبي بخبرة واهتمام</h2>
+                <p class="text-slate-600 mt-3">نحرص على اختيار أكفأ الأطباء لضمان حصولك على أفضل تشخيص ورعاية.</p>
+            </div>
 
-<script src="main.js"></script>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- طبيب 1 -->
+                <div class="bg-lightBg rounded-2xl overflow-hidden border border-slate-100 shadow-sm text-center group">
+                    <div class="aspect-square overflow-hidden bg-slate-200">
+                        <img src="https://unsplash.com" alt="د. أحمد المنصور" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark">د. أحمد المنصور</h3>
+                        <p class="text-primary font-semibold text-sm mt-1">استشاري أمراض القلب والباطنة</p>
+                        <p class="text-slate-500 text-xs mt-2">خبرة أكثر من 18 عامًا</p>
+                    </div>
+                </div>
+
+                <!-- طبيبة 2 -->
+                <div class="bg-lightBg rounded-2xl overflow-hidden border border-slate-100 shadow-sm text-center group">
+                    <div class="aspect-square overflow-hidden bg-slate-200">
+                        <img src="https://unsplash.com" alt="د. سارة العبدالله" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark">د. سارة العبدالله</h3>
+                        <p class="text-secondary font-semibold text-sm mt-1">أخصائية الجلدية والتجميل والليزر</p>
+                        <p class="text-slate-500 text-xs mt-2">خبرة أكثر من 12 عامًا</p>
+                    </div>
+                </div>
+
+                <!-- طبيب 3 -->
+                <div class="bg-lightBg rounded-2xl overflow-hidden border border-slate-100 shadow-sm text-center group">
+                    <div class="aspect-square overflow-hidden bg-slate-200">
+                        <img src="https://unsplash.com" alt="د. كريم الشافعي" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark">د. كريم الشافعي</h3>
+                        <p class="text-primary font-semibold text-sm mt-1">استشاري جراحة وتجميل الأسنان</p>
+                        <p class="text-slate-500 text-xs mt-2">خبرة أكثر من 15 عامًا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الحجز السريع -->
+    <section id="booking" class="py-20 bg-lightBg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-primary to-sky-700 rounded-3xl p-8 sm:p-12 shadow-xl text-white">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">خطوتك الأولى نحو رعاية أفضل</h2>
+                    <p class="text-sky-100 mt-2">املأ البيانات التالية وسيتواصل معك فريق الاستقبال لتأكيد موعدك خلال دقائق.</p>
+                </div>
+
+                <form id="bookingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-dark">
+                    <div>
+                        <label class="block text-white text-sm font-semibold mb-2">الاسم بالكامل</label>
+                        <input type="text" required placeholder="أدخل اسمك هنا" class="w-full px-4 py-3 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-teal-300">
+                    </div>
+                    <div>
+                        <label class="block text-white text-sm font-semibold mb-2">رقم الهاتف</label>
+                        <input type="tel" required placeholder="01xxxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-teal-300 text-right" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-white text-sm font-semibold mb-2">التخصص المطلوب</label>
+                        <select class="w-full px-4 py-3 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-teal-300">
+                            <option>طب وتجميل الأسنان</option>
+                            <option>الجلدية والليزر</option>
+                            <option>الباطنة والقلب</option>
+                            <option>طب الأطفال</option>
+                            <option>العظام والعلاج الطبيعي</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-white text-sm font-semibold mb-2">التاريخ المفضل</label>
+                        <input type="date" required class="w-full px-4 py-3 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-teal-300">
+                    </div>
+                    <div class="sm:col-span-2 pt-2">
+                        <button type="submit" class="w-full bg-secondary hover:bg-teal-600 text-white font-bold py-4 rounded-xl shadow-lg transition text-lg">
+                            تأكيد حجز الموعد
+                        </button>
+                    </div>
+                </form>
+
+                <!-- رسالة التأكيد -->
+                <div id="successMessage" class="hidden mt-6 bg-white/15 backdrop-blur-sm border border-white/30 rounded-2xl p-4 text-center text-white font-bold">
+                    تم استلام طلب حجزك بنجاح! سيتواصل معك فريقنا قريبًا لتأكيد الموعد.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-dark text-slate-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-2 text-white font-extrabold text-xl mb-4">
+                    <i data-lucide="heart-pulse" class="w-6 h-6 text-primary"></i>
+                    <span>مركز النور التخصصي</span>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    نسعى لتقديم أعلى معايير الجودة في الرعاية الصحية من خلال فريق طبي متميز وتجهيزات حديثة تضمن سلامتك وراحتك.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">روابط سريعة</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="#home" class="hover:text-white transition">الرئيسية</a></li>
+                    <li><a href="#services" class="hover:text-white transition">خدماتنا الطبية</a></li>
+                    <li><a href="#doctors" class="hover:text-white transition">فريق الأطباء</a></li>
+                    <li><a href="#booking" class="hover:text-white transition">احجز موعدك</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">معلومات التواصل</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-primary"></i> شارع التحرير الرئيسي، برج الأطباء</li>
+                    <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-primary"></i> 01000000000</li>
+                    <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-primary"></i> يوميًا من 10 صباحًا حتى 11 مساءً</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+            © 2026 مركز النور التخصصي. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('successMessage').classList.remove('hidden');
+            this.reset();
+        });
+    </script>
 </body>
 </html>
